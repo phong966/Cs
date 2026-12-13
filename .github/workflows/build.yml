@@ -21,10 +21,11 @@ jobs:
           unzip -q cloudstream-mod.zip -d src
           cd "$(dirname "$(find src -name gradlew | head -n 1)")"
           git init -q
+          sed -i 's/^        release {$/&\n            applicationIdSuffix = ".mod"\n            signingConfig = signingConfigs.getByName("debug")/' app/build.gradle.kts
           chmod +x gradlew
-          ./gradlew assembleStableDebug
+          ./gradlew assembleStableRelease
 
       - uses: actions/upload-artifact@v7
         with:
           name: cloudstream-mod-apk
-          path: src/**/app/build/outputs/apk/stable/debug/*.apk
+          path: src/**/app/build/outputs/apk/stable/release/*.apk
