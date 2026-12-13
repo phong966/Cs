@@ -20,6 +20,7 @@ jobs:
         run: |
           unzip -q cloudstream-mod.zip -d src
           cd "$(dirname "$(find src -name gradlew | head -n 1)")"
+          git init -q
           chmod +x gradlew
           ./gradlew assembleStableDebug
 
