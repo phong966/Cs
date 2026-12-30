@@ -15,7 +15,8 @@ jobs:
     - uses: gradle/actions/setup-gradle@v5
     - run: |
         unzip -q cloudstream-mod.zip
-        cd cloudstream-4.9.1
+                cd cloudstream-4.9.1
+        git init -q
         chmod +x gradlew
         ./gradlew assembleStableRelease -PtvOnly
     - uses: actions/upload-artifact@v7
