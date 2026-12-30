@@ -24,8 +24,9 @@ jobs:
           sed -i 's/^        release {$/&\n            applicationIdSuffix = ".mod"\n            signingConfig = signingConfigs.getByName("debug")/' app/build.gradle.kts
           chmod +x gradlew
           ./gradlew assembleStableRelease
+          cp app/build/outputs/apk/stable/release/*.apk "$GITHUB_WORKSPACE/"
 
       - uses: actions/upload-artifact@v7
         with:
           name: cloudstream-mod-apk
-          path: src/**/app/build/outputs/apk/stable/release/*.apk
+          path: "*.apk"
