@@ -1,1 +1,23 @@
+name: TV build
 
+on: workflow_dispatch
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v6
+    - uses: actions/setup-java@v5
+      with:
+        distribution: temurin
+        java-version: 17
+    - uses: gradle/actions/setup-gradle@v5
+    - run: |
+        unzip -q cloudstream-mod.zip
+        cd cloudstream-4.9.1
+        chmod +x gradlew
+        ./gradlew assembleStableRelease -PtvOnly
+    - uses: actions/upload-artifact@v7
+      with:
+        name: tv-build
+        path: cloudstream-4.9.1/app/build/outputs/apk/stable/release/*.apk
